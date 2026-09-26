@@ -19,7 +19,7 @@ export function PoppyApp({ mode }: { mode: "dashboard" | "stores" | "notificatio
 
     Promise.all([
       fetch("/api/stores").then((res) => res.json()),
-      fetch("/api/sales").then((res) => res.json()),
+      fetch(`/api/sales?stores=${encodeURIComponent(initialSelection.join(","))}`).then((res) => res.json()),
     ])
       .then(([storeData, saleData]) => {
         setStores(storeData);
@@ -31,6 +31,13 @@ export function PoppyApp({ mode }: { mode: "dashboard" | "stores" | "notificatio
   useEffect(() => {
     if (selectedStores.length > 0) {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedStores));
+      fetch(`/api/sales?stores=${encodeURIComponent(selectedStores.join(","))}`)
+        .then((res) => res.json())
+        .then((saleData) => setSales(saleData));
+    } else {
+      fetch("/api/sales")
+        .then((res) => res.json())
+        .then((saleData) => setSales(saleData));
     }
   }, [selectedStores]);
 

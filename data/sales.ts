@@ -1,4 +1,13 @@
-export const sales = [
+export type Sale = {
+  id: string;
+  storeId: string;
+  title: string;
+  discount: string;
+  description: string;
+  endsAt: string;
+};
+
+export const sales: Sale[] = [
   {
     id: "sale-1",
     storeId: "target",
@@ -48,4 +57,3 @@ export const sales = [
     endsAt: "Oct 4",
   },
 ];
-
